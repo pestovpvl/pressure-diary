@@ -8,7 +8,7 @@ fi
 
 dump_file="$1"
 checksum_file="$dump_file.sha256"
-app_dir="${APP_DIR:-/opt/pressure-diary}"
+app_dir="${APP_DIR:-/var/www/pressure-diary}"
 env_file="${PRODUCTION_ENV_FILE:-$app_dir/.env.production}"
 compose_file="$app_dir/compose.production.yaml"
 restore_db="pressure_diary_restore_test_$(date -u +%Y%m%d%H%M%S)"

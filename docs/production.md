@@ -34,7 +34,7 @@ arguments, shell history, screenshots, or support tickets.
 
 ## Server layout and secret file
 
-Recommended application directory: `/opt/pressure-diary`. The protected
+Application directory: `/var/www/pressure-diary`. The protected
 server-side `.env.production` is used because Rails, PostgreSQL, the AWS SDK,
 and the OpenAI SDK all expect ordinary environment variables. Docker Compose
 reads this file and passes only the required variables to each service. This
@@ -46,7 +46,7 @@ interactive editor. Set `umask 077` first and enforce owner-only permissions:
 
 ```bash
 umask 077
-install -d -m 700 /opt/pressure-diary
+install -d -m 700 /var/www/pressure-diary
 cp .env.production.example .env.production
 chmod 600 .env.production
 ```
@@ -65,7 +65,7 @@ and queue database names separate.
 Before every Compose command:
 
 ```bash
-cd /opt/pressure-diary
+cd /var/www/pressure-diary
 export COMPOSE_FILE=compose.production.yaml
 ```
 
