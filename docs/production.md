@@ -9,10 +9,18 @@ Do not run any command in this document until the server read-only audit is
 complete and the exact reverse proxy, firewall, disk layout, and backup target
 have been confirmed.
 
+Read-only audit on 2026-07-19 confirmed Ubuntu 24.04.1, Docker 27.3.1,
+Compose 2.29.7, Nginx, and Certbot 5.7. The server had 9.7 GB disk space free,
+approximately 535 MB available RAM, and no swap. Production images therefore
+build as `linux/amd64` in GitHub Actions after CI succeeds; the server only
+pulls the immutable commit-SHA tag from private GHCR.
+
 ## Confirmed external settings
 
 - DNS provider: Beget.
 - IPv4 A record to prepare: `pressure.appsuite.space -> 83.222.27.249`.
+- The read-only audit found the current A record pointing to `91.106.207.54`;
+  do not switch it until the new local proxy route passes pre-DNS checks.
 - Do not create an AAAA record until working server IPv6 is verified.
 - Operational timezone: `Europe/Moscow`; Rails and PostgreSQL timestamps remain
   unambiguous and Rails stores application timestamps in UTC.
@@ -97,6 +105,28 @@ Do not restart, stop, reconfigure, or remove any existing service during this
 audit. The exact proxy virtual host and certificate procedure are chosen only
 after these results are reviewed.
 
+The audit found Nginx active with a valid configuration, Certbot managed
+certificates, ports 80/443 allowed by UFW, no global IPv6 address, and
+`127.0.0.1:3000` free. It also found an existing daily PostgreSQL backup at
+03:00 UTC writing to `/mnt/s3-backups`; Pressure Diary is not yet included and
+the existing backup set has not been restore-tested as part of this deployment.
+
+## Private GHCR access
+
+The server must pull `ghcr.io/pestovpvl/pressure-diary:<commit-sha>`. Create a
+dedicated GitHub credential with read-only package access. Enter it only in the
+server terminal; never store it in Git or paste it into chat:
+
+```bash
+read -r -s -p "GHCR read token: " GHCR_TOKEN
+printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username pestovpvl --password-stdin
+unset GHCR_TOKEN
+```
+
+Confirm the package is private and the credential has no write/admin scope.
+Docker stores login state under root's protected Docker configuration; enforce
+owner-only permissions on that directory.
+
 ## First deploy
 
 After the Git commit, private GitHub repository, server audit, DNS approval,
@@ -110,7 +140,7 @@ git checkout --detach CONFIRMED_COMMIT_SHA
 Set `APP_IMAGE_TAG` in `.env.production` to that SHA, then:
 
 ```bash
-docker compose --env-file .env.production -f compose.production.yaml build web
+docker compose --env-file .env.production -f compose.production.yaml pull web worker migrate
 docker compose --env-file .env.production -f compose.production.yaml up -d db
 docker compose --env-file .env.production -f compose.production.yaml run --rm migrate
 docker compose --env-file .env.production -f compose.production.yaml up -d web worker
@@ -142,7 +172,8 @@ deployment complete.
 2. Create a database backup and successfully verify it in a temporary database.
 3. `git fetch --prune origin` and detach-checkout the confirmed SHA.
 4. Set `APP_IMAGE_TAG` to the confirmed SHA.
-5. Build `web`; the worker uses the same immutable application image.
+5. Pull the CI-built image tagged with the confirmed commit SHA; web, worker,
+   and migrate use that same immutable image.
 6. Run the explicit `migrate` service.
 7. Recreate only `web` and `worker`.
 8. Check `/up`, logs, worker health, and the production smoke-test.
@@ -151,7 +182,7 @@ deployment complete.
 ```bash
 ./script/production/backup
 ./script/production/test-restore /absolute/path/to/the-new-backup.dump
-docker compose --env-file .env.production -f compose.production.yaml build web
+docker compose --env-file .env.production -f compose.production.yaml pull web worker migrate
 docker compose --env-file .env.production -f compose.production.yaml run --rm migrate
 docker compose --env-file .env.production -f compose.production.yaml up -d --no-deps web worker
 curl --fail --silent https://pressure.appsuite.space/up

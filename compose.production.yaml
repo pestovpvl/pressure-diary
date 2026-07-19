@@ -1,7 +1,7 @@
 name: pressure-diary-production
 
 x-app-image: &app-image
-  image: pressure-diary:${APP_IMAGE_TAG:?APP_IMAGE_TAG must be a confirmed Git commit SHA or release tag}
+  image: ghcr.io/pestovpvl/pressure-diary:${APP_IMAGE_TAG:?APP_IMAGE_TAG must be a confirmed Git commit SHA}
 
 x-app-core-environment: &app-core-environment
   RAILS_ENV: production
@@ -97,9 +97,6 @@ services:
 
   web:
     <<: *app-runtime
-    build:
-      context: .
-      target: production
     environment:
       <<: *app-runtime-environment
       RECOGNITION_PROVIDER: ${RECOGNITION_PROVIDER:-disabled}
