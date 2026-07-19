@@ -1,0 +1,28 @@
+services:
+  db:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_USER: pressure_diary
+      POSTGRES_PASSWORD: pressure_diary_ci
+      POSTGRES_DB: pressure_diary_test
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+
+  web:
+    build:
+      context: .
+      target: development
+    environment:
+      RAILS_ENV: test
+      DB_HOST: db
+      POSTGRES_USER: pressure_diary
+      POSTGRES_PASSWORD: pressure_diary_ci
+      POSTGRES_TEST_DB: pressure_diary_test
+      POSTGRES_TEST_QUEUE_DB: pressure_diary_test_queue
+      RECOGNITION_PROVIDER: disabled
+    depends_on:
+      db:
+        condition: service_healthy
