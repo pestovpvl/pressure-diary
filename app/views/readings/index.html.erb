@@ -1,0 +1,35 @@
+<% content_for :title, t("readings.history_title") %>
+<section aria-labelledby="history-title">
+  <div class="page-heading">
+    <div><p class="eyebrow"><%= t("readings.diary") %></p><h1 id="history-title"><%= t("layout.history") %></h1></div>
+    <div class="button-row">
+      <%= link_to t("exports.download"), readings_export_path(format: :csv), class: "button button--secondary" %>
+      <%= link_to t("readings.add"), new_reading_path, class: "button button--primary" %>
+    </div>
+  </div>
+
+  <% if @readings_by_date.any? %>
+    <% @readings_by_date.each do |date, readings| %>
+      <section class="history-day" aria-labelledby="date-<%= date.iso8601 %>">
+        <h2 id="date-<%= date.iso8601 %>"><%= l date, format: :long %></h2>
+        <div class="reading-list"><%= render readings %></div>
+      </section>
+    <% end %>
+  <% else %>
+    <div class="empty-state"><h2><%= t("readings.empty_history") %></h2><p><%= t("readings.empty_history_hint") %></p></div>
+  <% end %>
+
+  <% if @series.any? %>
+    <section class="series-history" aria-labelledby="series-history-title">
+      <h2 id="series-history-title"><%= t("series.plural") %></h2>
+      <div class="series-links">
+        <% @series.each do |series| %>
+          <%= link_to measurement_series_path(series), class: "series-link" do %>
+            <strong><%= l series.started_at, format: :short %></strong>
+            <span><%= readings_count_label(series.readings.size) %> · <%= series.active? ? t("series.not_finished") : t("series.finished") %></span>
+          <% end %>
+        <% end %>
+      </div>
+    </section>
+  <% end %>
+</section>

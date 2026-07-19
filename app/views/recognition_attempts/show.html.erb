@@ -1,0 +1,32 @@
+<% content_for :title, t("recognition.status_title") %>
+<% if @attempt.pending_status? || @attempt.normalizing_status? || @attempt.processing_status? || @attempt.recognizing_status? %>
+  <% content_for :head do %><meta http-equiv="refresh" content="2"><% end %>
+<% end %>
+
+<section class="panel form-page" aria-labelledby="recognition-status-title">
+  <% if @attempt.pending_status? || @attempt.normalizing_status? || @attempt.processing_status? || @attempt.recognizing_status? %>
+    <div class="processing-state" role="status" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <p class="eyebrow"><%= t("recognition.processing_eyebrow") %></p>
+      <h1 id="recognition-status-title"><%= t("recognition.processing") %></h1>
+      <p class="lede"><%= t("recognition.processing_hint") %></p>
+    </div>
+  <% elsif @attempt.review_status? %>
+    <p class="eyebrow"><%= t("recognition.review_eyebrow") %></p>
+    <h1 id="recognition-status-title"><%= t("recognition.review_heading") %></h1>
+    <p class="lede"><%= t("recognition.review_hint") %></p>
+    <p class="source-note"><%= t("recognition.#{@attempt.suggested_date_source}_source") %></p>
+    <%= render "review_form", reading: @reading %>
+  <% else %>
+    <div class="recognition-alert" role="alert" aria-live="assertive">
+      <p class="eyebrow"><%= t("recognition.failed_eyebrow") %></p>
+      <h1 id="recognition-status-title"><%= t("recognition.failed_heading") %></h1>
+      <p class="lede"><%= t("recognition.failed_message") %></p>
+    </div>
+    <div class="button-row">
+      <%= link_to t("dashboard.manual_entry"), new_reading_path(measurement_series_id: @attempt.measurement_series_id), class: "button button--primary" %>
+      <%= link_to t("recognition.try_again"), new_recognition_attempt_path(measurement_series_id: @attempt.measurement_series_id), class: "button button--secondary" %>
+      <%= button_to t("common.cancel"), recognition_attempt_path(@attempt), method: :delete, class: "button button--ghost" %>
+    </div>
+  <% end %>
+</section>

@@ -1,0 +1,83 @@
+services:
+  db:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-pressure_diary}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pressure_diary_development}
+      POSTGRES_DB: ${POSTGRES_DB:-pressure_diary_development}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  web:
+    build:
+      context: .
+      target: development
+    command: ./bin/rails server -b 0.0.0.0
+    environment:
+      RAILS_ENV: development
+      DB_HOST: db
+      POSTGRES_USER: ${POSTGRES_USER:-pressure_diary}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pressure_diary_development}
+      POSTGRES_DB: ${POSTGRES_DB:-pressure_diary_development}
+      POSTGRES_TEST_DB: ${POSTGRES_TEST_DB:-pressure_diary_test}
+      POSTGRES_TEST_QUEUE_DB: ${POSTGRES_TEST_QUEUE_DB:-pressure_diary_test_queue}
+      POSTGRES_QUEUE_DB: ${POSTGRES_QUEUE_DB:-pressure_diary_development_queue}
+      RECOGNITION_PROVIDER: ${RECOGNITION_PROVIDER:-disabled}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail --silent http://localhost:3000/up > /dev/null"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    stdin_open: true
+    tty: true
+    volumes:
+      - .:/rails
+      - bundle_cache:/usr/local/bundle
+      - app_storage:/rails/storage
+      - app_tmp:/rails/tmp
+
+  worker:
+    build:
+      context: .
+      target: development
+    command: ./bin/jobs start
+    environment:
+      RAILS_ENV: development
+      DB_HOST: db
+      POSTGRES_USER: ${POSTGRES_USER:-pressure_diary}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pressure_diary_development}
+      POSTGRES_DB: ${POSTGRES_DB:-pressure_diary_development}
+      POSTGRES_QUEUE_DB: ${POSTGRES_QUEUE_DB:-pressure_diary_development_queue}
+      JOB_CONCURRENCY: ${JOB_CONCURRENCY:-1}
+      RECOGNITION_PROVIDER: ${RECOGNITION_PROVIDER:-disabled}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_VISION_MODEL: ${OPENAI_VISION_MODEL:-gpt-5.6-luna}
+      OPENAI_TIMEOUT_SECONDS: ${OPENAI_TIMEOUT_SECONDS:-20}
+      RECOGNITION_MAX_ATTEMPTS: ${RECOGNITION_MAX_ATTEMPTS:-3}
+    depends_on:
+      db:
+        condition: service_healthy
+      web:
+        condition: service_healthy
+    volumes:
+      - .:/rails
+      - bundle_cache:/usr/local/bundle
+      - app_storage:/rails/storage
+      - app_tmp:/rails/tmp
+
+volumes:
+  postgres_data:
+  bundle_cache:
+  app_storage:
+  app_tmp:

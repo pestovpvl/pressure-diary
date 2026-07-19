@@ -1,0 +1,33 @@
+<% content_for :title, t("settings.title") %>
+<section class="settings" aria-labelledby="settings-title">
+  <p class="eyebrow"><%= t("settings.account") %></p>
+  <h1 id="settings-title"><%= t("settings.heading") %></h1>
+  <div class="panel">
+    <h2><%= t("settings.regional") %></h2>
+    <p><%= t("settings.regional_hint") %></p>
+    <%= render "shared/errors", object: @user %>
+    <%= form_with model: @user, url: settings_path, method: :patch, class: "stacked-form" do |form| %>
+      <div class="field">
+        <%= form.label :timezone, t("settings.timezone") %>
+        <%= form.select :timezone, timezone_options, {}, required: true %>
+      </div>
+      <div class="field">
+        <%= form.label :locale, t("settings.language") %>
+        <%= form.select :locale, [[t("languages.english"), "en"], [t("languages.russian"), "ru"]], {}, required: true, data: { auto_submit: true } %>
+        <p class="field-hint"><%= t("settings.language_auto_save_hint") %></p>
+      </div>
+      <%= form.submit t("settings.save"), class: "button button--primary" %>
+    <% end %>
+  </div>
+  <div class="panel panel--danger">
+    <h2><%= t("settings.delete_heading") %></h2>
+    <p><%= t("settings.delete_hint") %></p>
+    <%= form_with url: settings_path, method: :delete, class: "stacked-form", data: { turbo_confirm: t("settings.delete_confirm") } do |form| %>
+      <div class="field">
+        <%= form.label :current_password, t("settings.current_password") %>
+        <%= form.password_field :current_password, required: true, autocomplete: "current-password", maxlength: 72 %>
+      </div>
+      <%= form.submit t("settings.delete_account"), class: "button button--danger" %>
+    <% end %>
+  </div>
+</section>

@@ -1,0 +1,41 @@
+<% content_for :title, t("recognition.new_title") %>
+<section class="panel form-page" aria-labelledby="recognition-title">
+  <p class="eyebrow"><%= t("recognition.eyebrow") %></p>
+  <% if @attempt %>
+    <h1 id="recognition-title"><%= t("recognition.heading") %></h1>
+    <p class="lede"><%= t("recognition.instruction") %></p>
+
+    <ul class="photo-tips">
+      <li><%= t("recognition.tip_screen") %></li>
+      <li><%= t("recognition.tip_clear") %></li>
+      <li><%= t("recognition.tip_glare") %></li>
+      <li><%= t("recognition.tip_one") %></li>
+    </ul>
+
+    <aside class="privacy-note"><%= recognition_privacy_message %></aside>
+    <%= render "shared/errors", object: @attempt %>
+
+    <%= form_with model: @attempt, html: { multipart: true }, class: "stacked-form" do |form| %>
+      <% if @attempt.measurement_series %><%= hidden_field_tag :measurement_series_id, @attempt.measurement_series.id %><% end %>
+      <div class="field">
+        <%= form.label :image, t("recognition.image_label") %>
+        <%= form.file_field :image, required: true, accept: "image/jpeg,image/png,image/webp", capture: "environment" %>
+        <p class="field-hint"><%= t("recognition.file_hint") %></p>
+      </div>
+      <div class="button-row">
+        <%= form.submit t("recognition.scan"), class: "button button--primary" %>
+        <%= link_to t("dashboard.manual_entry"), new_reading_path(measurement_series_id: @attempt.measurement_series_id), class: "button button--secondary" %>
+        <%= link_to t("common.cancel"), @attempt.measurement_series || root_path, class: "button button--ghost" %>
+      </div>
+    <% end %>
+  <% else %>
+    <div class="recognition-alert" role="alert" aria-live="assertive">
+      <h1 id="recognition-title"><%= t("recognition.disabled_heading") %></h1>
+      <p class="lede"><%= t("recognition.disabled_message") %></p>
+    </div>
+    <div class="button-row">
+      <%= link_to t("dashboard.manual_entry"), new_reading_path(measurement_series_id: @measurement_series&.id), class: "button button--primary" %>
+      <%= link_to t("common.cancel"), @measurement_series || root_path, class: "button button--ghost" %>
+    </div>
+  <% end %>
+</section>

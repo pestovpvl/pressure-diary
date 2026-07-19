@@ -1,0 +1,16 @@
+<% content_for :title, t("passwords.edit_title") %>
+<section class="auth-card" aria-labelledby="password-title">
+  <p class="eyebrow"><%= t("passwords.security") %></p>
+  <h1 id="password-title"><%= t("passwords.new_password_heading") %></h1>
+  <%= form_with url: password_path(params[:token]), method: :put, class: "stacked-form" do |form| %>
+    <div class="field">
+      <%= form.label :password, t("passwords.new_password") %>
+      <%= form.password_field :password, required: true, autocomplete: "new-password", minlength: 12, maxlength: 72 %>
+    </div>
+    <div class="field">
+      <%= form.label :password_confirmation, t("common.password_confirmation") %>
+      <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", minlength: 12, maxlength: 72 %>
+    </div>
+    <%= form.submit t("passwords.save_password"), class: "button button--primary" %>
+  <% end %>
+</section>

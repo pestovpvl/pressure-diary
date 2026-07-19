@@ -1,0 +1,312 @@
+en:
+  date:
+    formats:
+      long: "%B %-d, %Y"
+  time:
+    formats:
+      long: "%B %-d, %Y"
+      short: "%b %-d, %Y, %H:%M"
+  common:
+    password: Password
+    password_confirmation: Confirm password
+    optional: Optional
+    cancel: Cancel
+    save: Save
+    edit: Edit
+    delete: Delete
+    check_input: Check the information you entered
+    medical_note: This app helps you store measurements and does not replace medical advice.
+  languages:
+    english: English
+    russian: Русский
+  layout:
+    skip_to_content: Skip to content
+    main_navigation: Main navigation
+    today: Today
+    add: Add
+    history: History
+    statistics: Statistics
+    settings: Settings
+    sign_out: Sign out
+  sessions:
+    title: Sign in — Pressure Diary
+    heading: Sign in
+    lede: Continue keeping your blood pressure diary.
+    submit: Sign in
+    forgot_password: Forgot your password?
+    create_account: Create an account
+  registrations:
+    title: Sign up — Pressure Diary
+    heading: Create an account
+    lede: Start a simple, easy-to-read blood pressure diary.
+    password_hint: At least 12 characters.
+    submit: Create account
+    existing_account: Already have an account?
+    language_auto_reload_hint: The page will switch language immediately.
+  passwords:
+    security: Security
+    new_title: Reset password — Pressure Diary
+    edit_title: New password — Pressure Diary
+    reset_heading: Reset your password
+    reset_lede: Enter the email address you used to register.
+    send_instructions: Send instructions
+    back_to_sign_in: Back to sign in
+    new_password_heading: Create a new password
+    new_password: New password
+    save_password: Save password
+  settings:
+    title: Settings — Pressure Diary
+    account: Account
+    heading: Settings
+    regional: Language, date and time
+    regional_hint: These settings are used throughout the app and for measurement times.
+    timezone: Time zone
+    language: Interface language
+    language_hint: The initial language is detected from your browser. Your choice will be saved.
+    language_auto_save_hint: Selecting a language saves it and reloads the page immediately.
+    save: Save settings
+    delete_heading: Delete account
+    delete_hint: This cannot be undone. Enter your current password to confirm.
+    delete_confirm: Permanently delete your account?
+    current_password: Current password
+    delete_account: Delete account
+  dashboard:
+    title: Today — Pressure Diary
+    heading: Today
+    manual_entry: Enter manually
+    start_series: Start a series
+    active_series: Active series
+    started: "Started %{time}"
+    continue_series: Continue series
+    today_readings: Today's measurements
+    empty_heading: No measurements yet
+    empty_hint: Enter your monitor readings manually or start a series of consecutive measurements.
+  recognition:
+    new_title: Scan monitor — Pressure Diary
+    status_title: Recognition — Pressure Diary
+    eyebrow: Photo recognition
+    heading: Scan a digital display
+    instruction: Photograph the display of a digital blood pressure monitor. Systolic, diastolic, and pulse must be visible on one screen. Mechanical monitors and handwritten notes are not supported.
+    tip_screen: Keep the entire display in frame.
+    tip_clear: Make sure the digits are sharp.
+    tip_glare: Avoid strong glare.
+    tip_one: Include one measurement per photo.
+    privacy: The photo is used temporarily for recognition and then deleted. It is not stored in your history.
+    privacy_openai: The original photo never leaves the app. Only a sanitized JPEG copy is sent temporarily to OpenAI for recognition; it is deleted after processing and is not stored in your history.
+    disabled_heading: Photo recognition is unavailable
+    disabled_message: Photo recognition is not configured right now. Enter the values manually or cancel. The photo was not uploaded.
+    image_label: Display photo
+    file_hint: JPEG, PNG, or WebP; up to 10 MB. HEIC/HEIF is not supported yet.
+    scan: Scan digital display
+    processing_eyebrow: Secure processing
+    processing: Reading the values
+    processing_hint: The photo is normalized to JPEG, processed, and deleted automatically.
+    review_eyebrow: Review the result
+    review_heading: Confirm measurement
+    review_hint: Correct any inaccurate values. No measurement has been created yet.
+    current_time_source: Your current local time is being used. You can change it before saving.
+    filename_source: The date and time were detected from the filename. Check them before saving.
+    confirm: Confirm and save
+    not_ready: The result is not ready to confirm.
+    failed_eyebrow: Recognition incomplete
+    failed_heading: We could not process the photo
+    failed_hint: Take another photo or enter the values manually.
+    failed_message: We could not recognize the readings. No measurement was created. Enter the values manually or upload another photo.
+    try_again: Upload another photo
+    errors:
+      image_required: Select a photo of the monitor display.
+      file_too_large: The file exceeds the 10 MB limit.
+      unsupported_format: This image format is not supported.
+      pixel_limit_exceeded: The image resolution is too large.
+      invalid_image: The file is damaged or is not a valid image.
+      normalization_failed: The image could not be prepared safely.
+      recognition_failed: We could not recognize all values.
+      recognition_disabled: Photo recognition is unavailable.
+      provider_timeout: The recognition service did not respond in time. Try again.
+      provider_rate_limited: The recognition service is temporarily busy. Try again later.
+      provider_unavailable: The recognition service is temporarily unavailable. Try again later.
+      provider_auth_error: The recognition service is not configured. Contact the administrator.
+      provider_request_failed: The recognition service rejected the request.
+      invalid_provider_response: The recognition service returned an invalid result.
+      not_blood_pressure_monitor: No digital blood pressure monitor display was found in the photo.
+      screen_unreadable: The display cannot be read reliably. Take a clearer photo.
+      expired: Processing expired. Upload the photo again.
+      upload_failed: The image could not be uploaded temporarily.
+  readings:
+    count:
+      one: "%{count} measurement"
+      other: "%{count} measurements"
+    new_title: New measurement — Pressure Diary
+    edit_title: Edit measurement — Pressure Diary
+    history_title: History — Pressure Diary
+    manual_entry: Manual entry
+    new_heading: New measurement
+    edit_heading: Edit measurement
+    new_lede: Copy the values from your monitor display and check the time.
+    add: Add measurement
+    series_context: This measurement will be added to the active series.
+    systolic: Systolic
+    diastolic: Diastolic
+    pulse: Pulse
+    systolic_hint: SYS, mmHg
+    diastolic_hint: DIA, mmHg
+    pulse_hint: Beats per minute, optional.
+    measured_at: Measurement date and time
+    measured_at_hint: You can change the time before saving.
+    tags: Tags
+    tags_hint: Select any relevant state or circumstance.
+    manage_tags: Manage your tags
+    comment: Comment
+    exclude_average: Exclude this measurement from the series average
+    save_changes: Save changes
+    save: Save measurement
+    series: Series
+    excluded: Excluded from average
+    values_label: Measurement values
+    delete_confirm: Delete this measurement?
+    diary: Diary
+    empty_history: Your history is empty
+    empty_history_hint: Saved measurements will appear here, grouped by day.
+  series:
+    title: Measurement series — Pressure Diary
+    plural: Series
+    not_finished: active
+    finished: completed
+    active: Active series
+    completed: Completed series
+    heading: Measurement series
+    started_at: "Started: %{time}"
+    finished_at: "Finished: %{time}"
+    range: "Measurements: %{first} — %{last}"
+    averages: Average values
+    average_hint: "Arithmetic mean rounded to the nearest whole number. Included: %{count}."
+    empty_heading: Add the first measurement
+    empty_hint: It will appear here after you save it.
+    finish_action: Finish series
+    back_to_history: Back to history
+    delete_action: Delete series
+    delete_confirm: Delete this series and all its measurements?
+  statistics:
+    title: Statistics — Pressure Diary
+    eyebrow: Measurement trends
+    heading: Statistics
+    period_label: Statistics period
+    days: "%{count} days"
+    summary: "%{from} — %{to}. Measurements: %{count}."
+    empty_heading: No measurements in this period
+    empty_hint: Save a measurement to see trends.
+    chart_title: "%{metric} over %{count} days"
+    chart_description: The Y axis shows measurement values. The line has gaps on days without measurements. Exact daily values are provided in the table below.
+    daily_table: Daily averages
+    average_hint: Each day shows the arithmetic mean rounded to the nearest whole number. Pulse is averaged only across measurements where it is present.
+    table_region: Daily averages table; horizontally scrollable
+    date: Date
+    measurements: Measurements
+    no_data: No data
+  exports:
+    download: Download CSV
+  tags:
+    title: Tags — Pressure Diary
+    eyebrow: Diary settings
+    heading: Tags
+    new_heading: New tag
+    name: Name
+    add: Add tag
+    mine: My tags
+    empty: You have not created any custom tags yet.
+    system: System tags
+    delete_confirm: Delete this tag?
+    edit_title: Edit tag — Pressure Diary
+    edit_heading: Edit tag
+  system_tags:
+    morning: Morning
+    daytime: Daytime
+    evening: Evening
+    night: Night
+    before_meal: Before meal
+    after_meal: After meal
+    before_medication: Before medication
+    after_medication: After medication
+    after_exercise: After exercise
+    after_coffee: After coffee
+    resting: At rest
+    stress: Stress
+    unwell: Feeling unwell
+  messages:
+    registration_created: Account created. Welcome!
+    settings_saved: Settings saved.
+    incorrect_deletion_password: Enter the correct password to delete your account.
+    account_deleted: Account deleted.
+    reading_saved: Measurement saved.
+    reading_updated: Measurement updated.
+    reading_deleted: Measurement deleted.
+    series_started: Series started. Add the first measurement.
+    series_already_finished: This series is already finished.
+    series_empty: Add at least one measurement before finishing the series.
+    series_finished: Series finished.
+    series_deleted: The series and its measurements were deleted.
+    tag_created: Tag created.
+    tag_updated: Tag updated.
+    tag_deleted: The tag was removed from your list and measurements.
+    rate_limited: Too many attempts. Try again later.
+    invalid_credentials: Incorrect email or password.
+    signed_out: You have signed out.
+    password_instructions: If the account exists, instructions were sent to that email address.
+    password_updated: Password updated. You can now sign in.
+    password_invalid: The passwords do not match or do not meet the requirements.
+    password_link_invalid: This link is invalid or has expired.
+    photo_processing: The photo was accepted for recognition.
+    photo_reading_saved: The photo measurement was saved.
+    recognition_cancelled: Recognition was cancelled and temporary data was deleted.
+  mailers:
+    password_reset:
+      subject: Reset your Pressure Diary password
+      requested: We received a request to change your Pressure Diary password.
+      action: Create a new password
+      ignore: If you did not request this, you can ignore this email.
+  activerecord:
+    attributes:
+      user:
+        email_address: Email
+        password: Password
+        password_confirmation: Password confirmation
+        timezone: Time zone
+        locale: Language
+      reading:
+        systolic: Systolic pressure
+        diastolic: Diastolic pressure
+        pulse: Pulse
+        measured_at: Date and time
+        timezone: Time zone
+        comment: Comment
+        measurement_series: Series
+        tags: Tags
+      measurement_series:
+        finished_at: Finish time
+      tag:
+        name: Name
+    errors:
+      models:
+        user:
+          attributes:
+            timezone:
+              invalid_timezone: is not recognized
+        reading:
+          attributes:
+            systolic:
+              not_above_diastolic: must be greater than diastolic pressure
+            measured_at:
+              future: cannot be in the future
+            timezone:
+              invalid_timezone: is not recognized
+            measurement_series:
+              unavailable: is unavailable
+              finished: is already finished
+            tags:
+              unavailable: include an unavailable tag
+        measurement_series:
+          attributes:
+            finished_at:
+              before_start: cannot be before the series start
+            base:
+              active_series_exists: You already have an active series

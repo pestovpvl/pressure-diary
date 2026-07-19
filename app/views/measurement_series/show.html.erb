@@ -1,0 +1,32 @@
+<% content_for :title, t("series.title") %>
+<section aria-labelledby="series-title">
+  <p class="eyebrow"><%= @series.active? ? t("series.active") : t("series.completed") %></p>
+  <h1 id="series-title"><%= t("series.heading") %></h1>
+  <p class="lede"><%= t("series.started_at", time: l(@series.started_at, format: :short)) %><% if @series.finished_at %> · <%= t("series.finished_at", time: l(@series.finished_at, format: :short)) %><% end %></p>
+
+  <% if @readings.any? %>
+    <p class="series-range"><%= t("series.range", first: l(@readings.first.measured_at, format: :short), last: l(@readings.last.measured_at, format: :short)) %></p>
+    <section class="averages panel" aria-labelledby="averages-title">
+      <h2 id="averages-title"><%= t("series.averages") %></h2>
+      <div class="reading-values">
+        <div><strong><%= @series.average_for(:systolic) || "—" %></strong><span><%= t("readings.systolic") %></span></div>
+        <div><strong><%= @series.average_for(:diastolic) || "—" %></strong><span><%= t("readings.diastolic") %></span></div>
+        <div><strong><%= @series.average_for(:pulse) || "—" %></strong><span><%= t("readings.pulse") %></span></div>
+      </div>
+      <p class="field-hint"><%= t("series.average_hint", count: readings_count_label(@series.included_readings_count)) %></p>
+    </section>
+    <div class="reading-list"><%= render @readings %></div>
+  <% else %>
+    <div class="empty-state"><h2><%= t("series.empty_heading") %></h2><p><%= t("series.empty_hint") %></p></div>
+  <% end %>
+
+  <div class="button-row series-actions">
+    <% if @series.active? %>
+      <%= link_to t("readings.add"), new_reading_path(measurement_series_id: @series.id), class: "button button--primary" %>
+      <%= button_to t("series.finish_action"), finish_measurement_series_path(@series), method: :patch, class: "button button--secondary" %>
+    <% end %>
+    <%= link_to t("series.back_to_history"), readings_path, class: "button button--ghost" %>
+    <%= button_to t("series.delete_action"), measurement_series_path(@series), method: :delete,
+      form: { data: { turbo_confirm: t("series.delete_confirm") } }, class: "button button--danger" %>
+  </div>
+</section>

@@ -1,0 +1,23 @@
+<article class="reading-card">
+  <div class="reading-card__time">
+    <time datetime="<%= reading.measured_at.iso8601 %>"><%= l reading.measured_at, format: :short %></time>
+    <% if reading.measurement_series %><span class="badge"><%= t("readings.series") %></span><% end %>
+    <% if reading.excluded_from_series_average? %><span class="badge badge--muted"><%= t("readings.excluded") %></span><% end %>
+  </div>
+  <div class="reading-values" aria-label="<%= t("readings.values_label") %>">
+    <div><strong><%= reading.systolic %></strong><span><%= t("readings.systolic") %></span></div>
+    <div><strong><%= reading.diastolic %></strong><span><%= t("readings.diastolic") %></span></div>
+    <div><strong><%= reading.pulse || "—" %></strong><span><%= t("readings.pulse") %></span></div>
+  </div>
+  <% if reading.tags.any? %>
+    <ul class="tag-list" aria-label="<%= t("readings.tags") %>">
+      <% reading.tags.each do |tag| %><li><%= tag_display_name(tag) %></li><% end %>
+    </ul>
+  <% end %>
+  <% if reading.comment.present? %><p class="reading-comment"><%= reading.comment %></p><% end %>
+  <div class="card-actions">
+    <%= link_to t("common.edit"), edit_reading_path(reading) %>
+    <%= button_to t("common.delete"), reading_path(reading), method: :delete,
+      form: { data: { turbo_confirm: t("readings.delete_confirm") } }, class: "link-button link-button--danger" %>
+  </div>
+</article>

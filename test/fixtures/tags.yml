@@ -1,0 +1,77 @@
+morning:
+  code: morning
+  name: Утро
+  normalized_name: утро
+  kind: system
+
+daytime:
+  code: daytime
+  name: День
+  normalized_name: день
+  kind: system
+
+evening:
+  code: evening
+  name: Вечер
+  normalized_name: вечер
+  kind: system
+
+night:
+  code: night
+  name: Ночь
+  normalized_name: ночь
+  kind: system
+
+before_meal:
+  code: before_meal
+  name: До еды
+  normalized_name: до еды
+  kind: system
+
+after_meal:
+  code: after_meal
+  name: После еды
+  normalized_name: после еды
+  kind: system
+
+before_medication:
+  code: before_medication
+  name: До лекарства
+  normalized_name: до лекарства
+  kind: system
+
+after_medication:
+  code: after_medication
+  name: После лекарства
+  normalized_name: после лекарства
+  kind: system
+
+after_exercise:
+  code: after_exercise
+  name: После тренировки
+  normalized_name: после тренировки
+  kind: system
+
+after_coffee:
+  code: after_coffee
+  name: После кофе
+  normalized_name: после кофе
+  kind: system
+
+resting:
+  code: resting
+  name: В покое
+  normalized_name: в покое
+  kind: system
+
+stress:
+  code: stress
+  name: Стресс
+  normalized_name: стресс
+  kind: system
+
+unwell:
+  code: unwell
+  name: Плохое самочувствие
+  normalized_name: плохое самочувствие
+  kind: system

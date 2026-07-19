@@ -1,0 +1,85 @@
+<% content_for :title, t("statistics.title") %>
+<section aria-labelledby="statistics-title">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow"><%= t("statistics.eyebrow") %></p>
+      <h1 id="statistics-title"><%= t("statistics.heading") %></h1>
+    </div>
+    <%= link_to t("exports.download"), readings_export_path(format: :csv), class: "button button--secondary" %>
+  </div>
+
+  <nav class="period-switch" aria-label="<%= t("statistics.period_label") %>">
+    <% StatisticsController::PERIODS.each do |period| %>
+      <%= link_to t("statistics.days", count: period), statistics_path(period:),
+        class: "button #{period == @period ? 'button--primary' : 'button--ghost'}",
+        aria: { current: period == @period ? "page" : nil } %>
+    <% end %>
+  </nav>
+
+  <p class="lede"><%= t("statistics.summary", count: @statistics.readings_count, from: l(@start_date), to: l(@end_date)) %></p>
+
+  <% if @statistics.readings_count.zero? %>
+    <div class="empty-state">
+      <h2><%= t("statistics.empty_heading") %></h2>
+      <p><%= t("statistics.empty_hint") %></p>
+      <%= link_to t("dashboard.manual_entry"), new_reading_path, class: "button button--primary" %>
+    </div>
+  <% else %>
+    <div class="statistics-charts">
+      <% %i[systolic diastolic pulse].each do |metric| %>
+        <% segments = statistics_chart_segments(@statistics.days, metric) %>
+        <% ticks = statistics_chart_ticks(@statistics.days, metric) %>
+        <section class="statistic-chart panel" aria-labelledby="chart-heading-<%= metric %>">
+          <h2 id="chart-heading-<%= metric %>"><%= t("readings.#{metric}") %></h2>
+          <svg viewBox="0 0 700 180" role="img" aria-labelledby="chart-title-<%= metric %> chart-description-<%= metric %>">
+            <title id="chart-title-<%= metric %>"><%= t("statistics.chart_title", metric: t("readings.#{metric}"), count: @period) %></title>
+            <desc id="chart-description-<%= metric %>"><%= t("statistics.chart_description") %></desc>
+            <% ticks.each do |value, y| %>
+              <line class="chart-grid-line" x1="58" x2="684" y1="<%= y %>" y2="<%= y %>" />
+              <text class="chart-axis-label" x="48" y="<%= y %>" text-anchor="end" dominant-baseline="middle"><%= value %></text>
+            <% end %>
+            <% segments.each do |segment| %>
+              <polyline class="chart-line chart-line--<%= metric %>" points="<%= segment.join(' ') %>" />
+              <% segment.each do |coordinate| %>
+                <% x, y = coordinate.split(",") %>
+                <circle class="chart-point chart-point--<%= metric %>" cx="<%= x %>" cy="<%= y %>" r="5" />
+              <% end %>
+            <% end %>
+          </svg>
+          <div class="chart-dates" aria-hidden="true"><span><%= l @start_date %></span><span><%= l @end_date %></span></div>
+        </section>
+      <% end %>
+    </div>
+  <% end %>
+
+  <section class="statistics-table-section" aria-labelledby="statistics-table-title">
+    <h2 id="statistics-table-title"><%= t("statistics.daily_table") %></h2>
+    <p><%= t("statistics.average_hint") %></p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="<%= t("statistics.table_region") %>">
+      <table class="statistics-table">
+        <thead>
+          <tr>
+            <th scope="col"><%= t("statistics.date") %></th>
+            <th scope="col"><%= t("readings.systolic") %></th>
+            <th scope="col"><%= t("readings.diastolic") %></th>
+            <th scope="col"><%= t("readings.pulse") %></th>
+            <th scope="col"><%= t("statistics.measurements") %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @statistics.days.reverse_each do |day| %>
+            <tr class="<%= 'statistics-table__missing' if day.readings_count.zero? %>">
+              <th scope="row"><%= l day.date %></th>
+              <% %i[systolic diastolic pulse].each do |metric| %>
+                <td><%= day.public_send(metric) || t("statistics.no_data") %></td>
+              <% end %>
+              <td><%= day.readings_count %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <aside class="medical-note"><%= t("common.medical_note") %></aside>
+</section>

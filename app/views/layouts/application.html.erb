@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="<%= I18n.locale %>">
+  <head>
+    <title><%= content_for(:title) || "Pressure Diary" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="application-name" content="Pressure Diary">
+    <meta name="theme-color" content="#155e75">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= yield :head %>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_include_tag "timezone", defer: true, "data-turbo-track": "reload" %>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main-content"><%= t("layout.skip_to_content") %></a>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <%= link_to "Pressure Diary", authenticated? ? root_path : new_session_path, class: "brand" %>
+        <% if authenticated? %>
+          <nav class="site-nav" aria-label="<%= t("layout.main_navigation") %>">
+            <%= link_to t("layout.today"), root_path, class: "site-nav__link", aria: { current: current_page?(root_path) ? "page" : nil } %>
+            <%= link_to t("layout.add"), new_reading_path, class: "site-nav__link", aria: { current: current_page?(new_reading_path) ? "page" : nil } %>
+            <%= link_to t("layout.history"), readings_path, class: "site-nav__link", aria: { current: current_page?(readings_path) ? "page" : nil } %>
+            <%= link_to t("layout.statistics"), statistics_path, class: "site-nav__link", aria: { current: controller_name == "statistics" ? "page" : nil } %>
+            <%= link_to t("layout.settings"), settings_path, class: "site-nav__link", aria: { current: current_page?(settings_path) ? "page" : nil } %>
+            <%= button_to t("layout.sign_out"), session_path, method: :delete, class: "link-button" %>
+          </nav>
+        <% else %>
+          <nav class="language-switch" aria-label="Language / Язык">
+            <%= link_to "English", language_path("en", return_to: request.fullpath),
+              class: "language-switch__link", aria: { current: I18n.locale == :en ? "page" : nil } %>
+            <span aria-hidden="true">|</span>
+            <%= link_to "Русский", language_path("ru", return_to: request.fullpath),
+              class: "language-switch__link", aria: { current: I18n.locale == :ru ? "page" : nil } %>
+          </nav>
+        <% end %>
+      </div>
+    </header>
+    <main id="main-content" class="page-shell">
+      <%= render "shared/flash" %>
+      <%= yield %>
+    </main>
+  </body>
+</html>

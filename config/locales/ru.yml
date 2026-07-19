@@ -1,0 +1,330 @@
+ru:
+  date:
+    day_names: [воскресенье, понедельник, вторник, среда, четверг, пятница, суббота]
+    abbr_day_names: [вс, пн, вт, ср, чт, пт, сб]
+    month_names: [~, января, февраля, марта, апреля, мая, июня, июля, августа, сентября, октября, ноября, декабря]
+    abbr_month_names: [~, янв., февр., марта, апр., мая, июня, июля, авг., сент., окт., нояб., дек.]
+    formats:
+      default: "%d.%m.%Y"
+      long: "%e %B %Y"
+  time:
+    formats:
+      default: "%d.%m.%Y, %H:%M"
+      long: "%e %B %Y"
+      short: "%d.%m.%Y, %H:%M"
+  common:
+    password: Пароль
+    password_confirmation: Повторите пароль
+    optional: Необязательно
+    cancel: Отмена
+    save: Сохранить
+    edit: Редактировать
+    delete: Удалить
+    check_input: Проверьте введённые данные
+    medical_note: Приложение помогает сохранять измерения и не заменяет консультацию врача.
+  languages:
+    english: English
+    russian: Русский
+  layout:
+    skip_to_content: Перейти к содержимому
+    main_navigation: Основная навигация
+    today: Сегодня
+    add: Добавить
+    history: История
+    statistics: Статистика
+    settings: Настройки
+    sign_out: Выйти
+  sessions:
+    title: Вход — Pressure Diary
+    heading: Войти
+    lede: Продолжите вести дневник давления.
+    submit: Войти
+    forgot_password: Забыли пароль?
+    create_account: Создать аккаунт
+  registrations:
+    title: Регистрация — Pressure Diary
+    heading: Создать аккаунт
+    lede: Начните вести простой и понятный дневник давления.
+    password_hint: Минимум 12 символов.
+    submit: Создать аккаунт
+    existing_account: Уже зарегистрированы?
+    language_auto_reload_hint: После выбора язык страницы изменится сразу.
+  passwords:
+    security: Безопасность
+    new_title: Восстановление пароля — Pressure Diary
+    edit_title: Новый пароль — Pressure Diary
+    reset_heading: Восстановить пароль
+    reset_lede: Укажите email, использованный при регистрации.
+    send_instructions: Отправить инструкцию
+    back_to_sign_in: Вернуться ко входу
+    new_password_heading: Создать новый пароль
+    new_password: Новый пароль
+    save_password: Сохранить пароль
+  settings:
+    title: Настройки — Pressure Diary
+    account: Аккаунт
+    heading: Настройки
+    regional: Язык, дата и время
+    regional_hint: Эти настройки используются во всём приложении и для времени измерений.
+    timezone: Часовой пояс
+    language: Язык интерфейса
+    language_hint: Изначально язык определяется по настройкам браузера. Ваш выбор будет сохранён.
+    language_auto_save_hint: После выбора язык сохранится, а страница сразу перезагрузится.
+    save: Сохранить настройки
+    delete_heading: Удаление аккаунта
+    delete_hint: Это действие нельзя отменить. Введите текущий пароль для подтверждения.
+    delete_confirm: Удалить аккаунт без возможности восстановления?
+    current_password: Текущий пароль
+    delete_account: Удалить аккаунт
+  dashboard:
+    title: Сегодня — Pressure Diary
+    heading: Сегодня
+    manual_entry: Ввести вручную
+    start_series: Начать серию
+    active_series: Незавершённая серия
+    started: "Начата %{time}"
+    continue_series: Продолжить серию
+    today_readings: Измерения за сегодня
+    empty_heading: Пока нет измерений
+    empty_hint: Введите показания тонометра вручную или начните серию последовательных измерений.
+  recognition:
+    new_title: Сканировать тонометр — Pressure Diary
+    status_title: Распознавание — Pressure Diary
+    eyebrow: Распознавание фотографии
+    heading: Сканировать цифровой экран
+    instruction: Сфотографируйте экран цифрового тонометра. На одном экране должны быть видны верхнее давление, нижнее давление и пульс. Механические приборы и рукописные записи не распознаются.
+    tip_screen: Экран полностью находится в кадре.
+    tip_clear: Цифры чёткие.
+    tip_glare: Нет сильных бликов.
+    tip_one: Одно фото содержит одно измерение.
+    privacy: Фотография временно используется только для распознавания и затем удаляется. В истории она не сохраняется.
+    privacy_openai: Исходная фотография не покидает приложение. Для распознавания в OpenAI временно отправляется только очищенная JPEG-копия; после обработки она удаляется и в истории не сохраняется.
+    disabled_heading: Распознавание по фотографии недоступно
+    disabled_message: Сейчас распознавание по фотографии не настроено. Введите показания вручную или отмените действие. Фотография не была загружена.
+    image_label: Фотография экрана
+    file_hint: JPEG, PNG или WebP; не более 10 МБ. HEIC/HEIF пока не поддерживается.
+    scan: Сканировать цифровой экран
+    processing_eyebrow: Безопасная обработка
+    processing: Распознаём показатели
+    processing_hint: Фото нормализуется в JPEG, обрабатывается и будет удалено автоматически.
+    review_eyebrow: Проверьте результат
+    review_heading: Подтвердите измерение
+    review_hint: Исправьте любые неточные значения. Измерение ещё не создано.
+    current_time_source: Используется текущее локальное время. Его можно изменить перед сохранением.
+    filename_source: Дата и время определены по имени файла. Проверьте их перед сохранением.
+    confirm: Подтвердить и сохранить
+    not_ready: Результат ещё не готов к подтверждению.
+    failed_eyebrow: Распознавание не завершено
+    failed_heading: Не удалось обработать фото
+    failed_hint: Сделайте другое фото или введите данные вручную.
+    failed_message: Не удалось распознать показания. Измерение не создано. Введите значения вручную или загрузите другое фото
+    try_again: Загрузить другое фото
+    errors:
+      image_required: Выберите фотографию экрана тонометра.
+      file_too_large: Файл превышает допустимый размер 10 МБ.
+      unsupported_format: Формат изображения не поддерживается.
+      pixel_limit_exceeded: Разрешение изображения слишком большое.
+      invalid_image: Файл повреждён или не является допустимым изображением.
+      normalization_failed: Не удалось безопасно подготовить изображение.
+      recognition_failed: Не удалось распознать все показатели.
+      recognition_disabled: Распознавание по фотографии недоступно.
+      provider_timeout: Сервис распознавания не ответил вовремя. Сделайте попытку ещё раз.
+      provider_rate_limited: Сервис распознавания временно перегружен. Попробуйте позже.
+      provider_unavailable: Сервис распознавания временно недоступен. Попробуйте позже.
+      provider_auth_error: Сервис распознавания не настроен. Обратитесь к администратору.
+      provider_request_failed: Сервис распознавания отклонил запрос.
+      invalid_provider_response: Получен некорректный результат распознавания.
+      not_blood_pressure_monitor: На фотографии не найден экран цифрового тонометра.
+      screen_unreadable: Показатели на экране нельзя надёжно прочитать. Сделайте более чёткое фото.
+      expired: Время обработки истекло. Загрузите фото ещё раз.
+      upload_failed: Не удалось временно загрузить изображение.
+  readings:
+    count:
+      one: "%{count} измерение"
+      few: "%{count} измерения"
+      many: "%{count} измерений"
+      other: "%{count} измерения"
+    new_title: Новое измерение — Pressure Diary
+    edit_title: Редактировать измерение — Pressure Diary
+    history_title: История — Pressure Diary
+    manual_entry: Ручной ввод
+    new_heading: Новое измерение
+    edit_heading: Редактировать измерение
+    new_lede: Перепишите показатели с экрана тонометра и проверьте время.
+    add: Добавить измерение
+    series_context: Измерение будет добавлено в текущую серию.
+    systolic: Верхнее
+    diastolic: Нижнее
+    pulse: Пульс
+    systolic_hint: SYS, мм рт. ст.
+    diastolic_hint: DIA, мм рт. ст.
+    pulse_hint: Ударов в минуту, необязательно.
+    measured_at: Дата и время измерения
+    measured_at_hint: Время можно изменить перед сохранением.
+    tags: Теги
+    tags_hint: Выберите подходящие состояния или обстоятельства.
+    manage_tags: Управлять своими тегами
+    comment: Комментарий
+    exclude_average: Не учитывать это измерение в среднем серии
+    save_changes: Сохранить изменения
+    save: Сохранить измерение
+    series: Серия
+    excluded: Не входит в среднее
+    values_label: Показатели измерения
+    delete_confirm: Удалить это измерение?
+    diary: Дневник
+    empty_history: История пока пуста
+    empty_history_hint: Сохранённые измерения появятся здесь по дням.
+  series:
+    title: Серия измерений — Pressure Diary
+    plural: Серии
+    not_finished: не завершена
+    finished: завершена
+    active: Незавершённая серия
+    completed: Завершённая серия
+    heading: Серия измерений
+    started_at: "Начало: %{time}"
+    finished_at: "Завершение: %{time}"
+    range: "Измерения: %{first} — %{last}"
+    averages: Средние значения
+    average_hint: "Обычное арифметическое среднее, округлённое до ближайшего целого. Учтено: %{count}."
+    empty_heading: Добавьте первое измерение
+    empty_hint: После сохранения оно появится здесь.
+    finish_action: Завершить серию
+    back_to_history: К истории
+    delete_action: Удалить серию
+    delete_confirm: Удалить серию и все её измерения?
+  statistics:
+    title: Статистика — Pressure Diary
+    eyebrow: Динамика измерений
+    heading: Статистика
+    period_label: Период статистики
+    days: "%{count} дней"
+    summary: "%{from} — %{to}. Измерений: %{count}."
+    empty_heading: За этот период нет измерений
+    empty_hint: Сохраните измерение, чтобы увидеть динамику.
+    chart_title: "%{metric} за %{count} дней"
+    chart_description: Ось Y показывает значения показателя. Линия прерывается в дни без измерений. Точные дневные значения приведены в таблице ниже.
+    daily_table: Средние значения по дням
+    average_hint: Для каждого дня показано обычное арифметическое среднее, округлённое до ближайшего целого. Пульс усредняется только по измерениям, где он указан.
+    table_region: Таблица дневных средних значений; доступна горизонтальная прокрутка
+    date: Дата
+    measurements: Измерений
+    no_data: Нет данных
+  exports:
+    download: Скачать CSV
+  tags:
+    title: Теги — Pressure Diary
+    eyebrow: Настройки дневника
+    heading: Теги
+    new_heading: Новый тег
+    name: Название
+    add: Добавить тег
+    mine: Мои теги
+    empty: Вы ещё не создали собственные теги.
+    system: Системные теги
+    delete_confirm: Удалить тег?
+    edit_title: Изменить тег — Pressure Diary
+    edit_heading: Изменить тег
+  system_tags:
+    morning: Утро
+    daytime: День
+    evening: Вечер
+    night: Ночь
+    before_meal: До еды
+    after_meal: После еды
+    before_medication: До лекарства
+    after_medication: После лекарства
+    after_exercise: После тренировки
+    after_coffee: После кофе
+    resting: В покое
+    stress: Стресс
+    unwell: Плохое самочувствие
+  messages:
+    registration_created: Аккаунт создан. Добро пожаловать!
+    settings_saved: Настройки сохранены.
+    incorrect_deletion_password: Введите правильный пароль для удаления аккаунта.
+    account_deleted: Аккаунт удалён.
+    reading_saved: Измерение сохранено.
+    reading_updated: Измерение обновлено.
+    reading_deleted: Измерение удалено.
+    series_started: Серия начата. Добавьте первое измерение.
+    series_already_finished: Эта серия уже завершена.
+    series_empty: Добавьте хотя бы одно измерение перед завершением серии.
+    series_finished: Серия завершена.
+    series_deleted: Серия и её измерения удалены.
+    tag_created: Тег создан.
+    tag_updated: Тег обновлён.
+    tag_deleted: Тег удалён из справочника и измерений.
+    rate_limited: Слишком много попыток. Попробуйте позже.
+    invalid_credentials: Неверный email или пароль.
+    signed_out: Вы вышли из аккаунта.
+    password_instructions: Если аккаунт существует, инструкция отправлена на указанный email.
+    password_updated: Пароль обновлён. Теперь можно войти.
+    password_invalid: Пароли не совпадают или не соответствуют требованиям.
+    password_link_invalid: Ссылка недействительна или срок её действия истёк.
+    photo_processing: Фотография принята для распознавания.
+    photo_reading_saved: Измерение по фотографии сохранено.
+    recognition_cancelled: Распознавание отменено, временные данные удалены.
+  mailers:
+    password_reset:
+      subject: Восстановление пароля Pressure Diary
+      requested: Получен запрос на изменение пароля Pressure Diary.
+      action: Создать новый пароль
+      ignore: Если вы не отправляли запрос, просто проигнорируйте это письмо.
+  activerecord:
+    attributes:
+      user:
+        email_address: Email
+        password: Пароль
+        password_confirmation: Подтверждение пароля
+        timezone: Часовой пояс
+        locale: Язык
+      reading:
+        systolic: Верхнее давление
+        diastolic: Нижнее давление
+        pulse: Пульс
+        measured_at: Дата и время
+        timezone: Часовой пояс
+        comment: Комментарий
+        measurement_series: Серия
+        tags: Теги
+      measurement_series:
+        finished_at: Время завершения
+      tag:
+        name: Название
+    errors:
+      models:
+        user:
+          attributes:
+            timezone:
+              invalid_timezone: не распознан
+        reading:
+          attributes:
+            systolic:
+              not_above_diastolic: должно быть больше нижнего давления
+            measured_at:
+              future: не может быть в будущем
+            timezone:
+              invalid_timezone: не распознан
+            measurement_series:
+              unavailable: недоступна
+              finished: уже завершена
+            tags:
+              unavailable: содержат недоступный тег
+        measurement_series:
+          attributes:
+            finished_at:
+              before_start: не может быть раньше начала серии
+            base:
+              active_series_exists: У вас уже есть незавершённая серия
+  errors:
+    format: "%{attribute}: %{message}"
+    messages:
+      blank: не может быть пустым
+      invalid: имеет неверный формат
+      taken: уже используется
+      too_short: "слишком короткий (минимум %{count} символов)"
+      too_long: "слишком длинный (максимум %{count} символов)"
+      confirmation: не совпадает
+      inclusion: содержит недопустимое значение

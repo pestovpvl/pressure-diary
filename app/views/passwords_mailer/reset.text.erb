@@ -1,0 +1,6 @@
+<%= t("mailers.password_reset.requested") %>
+
+<%= t("mailers.password_reset.action") %>:
+<%= edit_password_url(@user.password_reset_token) %>
+
+<%= t("mailers.password_reset.ignore") %>

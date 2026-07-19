@@ -1,0 +1,38 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  host: <%= ENV.fetch("DB_HOST", "db") %>
+  port: <%= ENV.fetch("DB_PORT", 5432) %>
+  username: <%= ENV.fetch("POSTGRES_USER", "pressure_diary") %>
+  password: <%= ENV.fetch("POSTGRES_PASSWORD", "pressure_diary_development") %>
+  max_connections: <%= ENV.fetch("RAILS_MAX_THREADS", 5) %>
+
+development:
+  primary:
+    <<: *default
+    database: <%= ENV.fetch("POSTGRES_DB", "pressure_diary_development") %>
+  queue:
+    <<: *default
+    database: <%= ENV.fetch("POSTGRES_QUEUE_DB", "pressure_diary_development_queue") %>
+    migrations_paths: db/queue_migrate
+    schema_dump: queue_schema.rb
+
+test:
+  primary:
+    <<: *default
+    database: <%= ENV.fetch("POSTGRES_TEST_DB", "pressure_diary_test") %>
+  queue:
+    <<: *default
+    database: <%= ENV.fetch("POSTGRES_TEST_QUEUE_DB", "pressure_diary_test_queue") %>
+    migrations_paths: db/queue_migrate
+    schema_dump: queue_schema.rb
+
+production:
+  primary:
+    <<: *default
+    url: <%= ENV["DATABASE_URL"] %>
+  queue:
+    <<: *default
+    url: <%= ENV["QUEUE_DATABASE_URL"] || ENV["DATABASE_URL"] %>
+    migrations_paths: db/queue_migrate
+    schema_dump: queue_schema.rb

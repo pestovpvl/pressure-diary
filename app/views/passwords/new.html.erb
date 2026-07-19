@@ -1,0 +1,14 @@
+<% content_for :title, t("passwords.new_title") %>
+<section class="auth-card" aria-labelledby="password-title">
+  <p class="eyebrow"><%= t("passwords.security") %></p>
+  <h1 id="password-title"><%= t("passwords.reset_heading") %></h1>
+  <p class="lede"><%= t("passwords.reset_lede") %></p>
+  <%= form_with url: passwords_path, class: "stacked-form" do |form| %>
+    <div class="field">
+      <%= form.label :email_address, "Email" %>
+      <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", value: params[:email_address] %>
+    </div>
+    <%= form.submit t("passwords.send_instructions"), class: "button button--primary" %>
+  <% end %>
+  <p class="auth-switch"><%= link_to t("passwords.back_to_sign_in"), new_session_path %></p>
+</section>

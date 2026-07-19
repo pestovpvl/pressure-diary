@@ -1,0 +1,7 @@
+<% content_for :title, t("readings.new_title") %>
+<section class="panel form-page" aria-labelledby="new-reading-title">
+  <p class="eyebrow"><%= t("readings.manual_entry") %></p>
+  <h1 id="new-reading-title"><%= t("readings.new_heading") %></h1>
+  <p class="lede"><%= t("readings.new_lede") %></p>
+  <%= render "form", reading: @reading %>
+</section>

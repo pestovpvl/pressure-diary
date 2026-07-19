@@ -1,0 +1,21 @@
+<% content_for :title, t("sessions.title") %>
+<section class="auth-card" aria-labelledby="session-title">
+  <p class="eyebrow">Pressure Diary</p>
+  <h1 id="session-title"><%= t("sessions.heading") %></h1>
+  <p class="lede"><%= t("sessions.lede") %></p>
+  <%= form_with url: session_path, class: "stacked-form" do |form| %>
+    <div class="field">
+      <%= form.label :email_address, "Email" %>
+      <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", value: params[:email_address] %>
+    </div>
+    <div class="field">
+      <%= form.label :password, t("common.password") %>
+      <%= form.password_field :password, required: true, autocomplete: "current-password", maxlength: 72 %>
+    </div>
+    <%= form.submit t("sessions.submit"), class: "button button--primary" %>
+  <% end %>
+  <div class="auth-links">
+    <%= link_to t("sessions.forgot_password"), new_password_path %>
+    <%= link_to t("sessions.create_account"), new_registration_path %>
+  </div>
+</section>

@@ -1,0 +1,62 @@
+<%= render "shared/errors", object: reading %>
+
+<%= form_with model: reading, class: "stacked-form reading-form" do |form| %>
+  <% if reading.measurement_series %>
+    <%= form.hidden_field :measurement_series_id %>
+    <p class="series-context"><%= t("readings.series_context") %></p>
+  <% end %>
+
+  <div class="measurement-grid">
+    <div class="field">
+      <%= form.label :systolic, t("readings.systolic") %>
+      <%= form.number_field :systolic, required: true, min: 40, max: 300, inputmode: "numeric", autofocus: true %>
+      <p class="field-hint"><%= t("readings.systolic_hint") %></p>
+    </div>
+    <div class="field">
+      <%= form.label :diastolic, t("readings.diastolic") %>
+      <%= form.number_field :diastolic, required: true, min: 30, max: 200, inputmode: "numeric" %>
+      <p class="field-hint"><%= t("readings.diastolic_hint") %></p>
+    </div>
+    <div class="field">
+      <%= form.label :pulse, t("readings.pulse") %>
+      <%= form.number_field :pulse, min: 25, max: 250, inputmode: "numeric" %>
+      <p class="field-hint"><%= t("readings.pulse_hint") %></p>
+    </div>
+  </div>
+
+  <div class="field">
+    <%= form.label :measured_at, t("readings.measured_at") %>
+    <%= form.datetime_local_field :measured_at, required: true, max: 5.minutes.from_now.strftime("%Y-%m-%dT%H:%M") %>
+    <p class="field-hint"><%= t("readings.measured_at_hint") %></p>
+  </div>
+
+  <% if @system_tags.any? || @custom_tags.any? %>
+    <fieldset class="tag-picker">
+      <legend><%= t("readings.tags") %></legend>
+      <p class="field-hint"><%= t("readings.tags_hint") %></p>
+      <div class="tag-options">
+        <%= form.collection_check_boxes :tag_ids, @system_tags + @custom_tags, :id, :display_name do |tag| %>
+          <%= tag.label(class: "tag-option") { tag.check_box + tag.text } %>
+        <% end %>
+      </div>
+      <%= link_to t("readings.manage_tags"), tags_path, class: "secondary-link" %>
+    </fieldset>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :comment, t("readings.comment") %>
+    <%= form.text_area :comment, rows: 4, maxlength: 2_000, placeholder: t("common.optional") %>
+  </div>
+
+  <% if reading.measurement_series %>
+    <label class="checkbox-row">
+      <%= form.check_box :excluded_from_series_average %>
+      <%= t("readings.exclude_average") %>
+    </label>
+  <% end %>
+
+  <div class="button-row">
+    <%= form.submit reading.persisted? ? t("readings.save_changes") : t("readings.save"), class: "button button--primary" %>
+    <%= link_to t("common.cancel"), reading.measurement_series || root_path, class: "button button--ghost" %>
+  </div>
+<% end %>

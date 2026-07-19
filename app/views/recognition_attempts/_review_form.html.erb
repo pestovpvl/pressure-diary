@@ -1,0 +1,17 @@
+<%= render "shared/errors", object: reading %>
+<%= form_with scope: :reading, url: confirm_recognition_attempt_path(@attempt), class: "stacked-form reading-form" do |form| %>
+  <div class="measurement-grid">
+    <div class="field"><%= form.label :systolic, t("readings.systolic") %><%= form.number_field :systolic, value: reading.systolic, required: true, min: 40, max: 300, inputmode: "numeric" %></div>
+    <div class="field"><%= form.label :diastolic, t("readings.diastolic") %><%= form.number_field :diastolic, value: reading.diastolic, required: true, min: 30, max: 200, inputmode: "numeric" %></div>
+    <div class="field"><%= form.label :pulse, t("readings.pulse") %><%= form.number_field :pulse, value: reading.pulse, min: 25, max: 250, inputmode: "numeric" %></div>
+  </div>
+  <div class="field"><%= form.label :measured_at, t("readings.measured_at") %><%= form.datetime_local_field :measured_at, value: reading.measured_at&.strftime("%Y-%m-%dT%H:%M"), required: true, max: 5.minutes.from_now.strftime("%Y-%m-%dT%H:%M") %></div>
+  <fieldset class="tag-picker"><legend><%= t("readings.tags") %></legend><div class="tag-options"><%= form.collection_check_boxes :tag_ids, @system_tags + @custom_tags, :id, :display_name do |tag| %><%= tag.label(class: "tag-option") { tag.check_box + tag.text } %><% end %></div></fieldset>
+  <div class="field"><%= form.label :comment, t("readings.comment") %><%= form.text_area :comment, value: reading.comment, rows: 4, maxlength: 2_000, placeholder: t("common.optional") %></div>
+  <% if @attempt.measurement_series %><label class="checkbox-row"><%= form.check_box :excluded_from_series_average, checked: reading.excluded_from_series_average? %><%= t("readings.exclude_average") %></label><% end %>
+  <div class="button-row">
+    <%= form.submit t("recognition.confirm"), class: "button button--primary" %>
+    <%= link_to t("recognition.try_again"), new_recognition_attempt_path(measurement_series_id: @attempt.measurement_series_id), class: "button button--secondary" %>
+    <%= button_tag t("common.cancel"), type: "submit", name: "cancel", value: "1", formnovalidate: true, class: "button button--ghost" %>
+  </div>
+<% end %>

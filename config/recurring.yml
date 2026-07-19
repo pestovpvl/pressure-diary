@@ -1,0 +1,14 @@
+development:
+  purge_expired_recognition_attempts:
+    class: PurgeExpiredRecognitionAttemptsJob
+    queue: maintenance
+    schedule: every hour
+
+production:
+  purge_expired_recognition_attempts:
+    class: PurgeExpiredRecognitionAttemptsJob
+    queue: maintenance
+    schedule: every hour
+  clear_finished_queue_jobs:
+    command: "SolidQueue::Job.clear_finished_in_batches(sleep_between_batches: 0.3)"
+    schedule: every hour at minute 12

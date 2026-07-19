@@ -1,0 +1,10 @@
+<% if object.errors.any? %>
+  <div class="form-errors" role="alert" aria-labelledby="form-errors-title">
+    <h2 id="form-errors-title"><%= t("common.check_input") %></h2>
+    <ul>
+      <% object.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

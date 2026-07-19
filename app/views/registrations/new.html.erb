@@ -1,0 +1,34 @@
+<% content_for :title, t("registrations.title") %>
+<section class="auth-card" aria-labelledby="registration-title">
+  <p class="eyebrow">Pressure Diary</p>
+  <%= form_with url: language_preference_path, method: :get, class: "language-selection" do |form| %>
+    <%= form.hidden_field :return_to, value: new_registration_path %>
+    <div class="field">
+      <%= form.label :locale, "Language / Язык" %>
+      <%= form.select :locale, [["English", "en"], ["Русский", "ru"]], { selected: I18n.locale.to_s }, data: { auto_submit: true } %>
+      <p class="field-hint"><%= t("registrations.language_auto_reload_hint") %></p>
+    </div>
+    <noscript><%= form.submit "Change / Изменить", class: "button button--secondary" %></noscript>
+  <% end %>
+  <h1 id="registration-title"><%= t("registrations.heading") %></h1>
+  <p class="lede"><%= t("registrations.lede") %></p>
+  <%= render "shared/errors", object: @user %>
+  <%= form_with model: @user, url: registration_path, class: "stacked-form" do |form| %>
+    <%= form.hidden_field :timezone, value: @user.timezone.presence || "UTC", data: { browser_timezone: true } %>
+    <div class="field">
+      <%= form.label :email_address, "Email" %>
+      <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "email" %>
+    </div>
+    <div class="field">
+      <%= form.label :password, t("common.password") %>
+      <%= form.password_field :password, required: true, autocomplete: "new-password", minlength: 12, maxlength: 72, aria: { describedby: "password-hint" } %>
+      <p id="password-hint" class="field-hint"><%= t("registrations.password_hint") %></p>
+    </div>
+    <div class="field">
+      <%= form.label :password_confirmation, t("common.password_confirmation") %>
+      <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", minlength: 12, maxlength: 72 %>
+    </div>
+    <%= form.submit t("registrations.submit"), class: "button button--primary" %>
+  <% end %>
+  <p class="auth-switch"><%= t("registrations.existing_account") %> <%= link_to t("sessions.heading"), new_session_path %></p>
+</section>

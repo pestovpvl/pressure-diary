@@ -1,0 +1,42 @@
+<% content_for :title, t("dashboard.title") %>
+<section class="dashboard" aria-labelledby="dashboard-title">
+  <p class="eyebrow"><%= l Time.current, format: :long %></p>
+  <h1 id="dashboard-title"><%= t("dashboard.heading") %></h1>
+
+  <div class="primary-actions">
+    <%= link_to t("recognition.scan"), new_recognition_attempt_path, class: "button button--primary" %>
+    <%= link_to t("dashboard.manual_entry"), new_reading_path, class: "button button--primary" %>
+    <% unless @active_series %>
+      <%= button_to t("dashboard.start_series"), measurement_series_index_path, class: "button button--secondary" %>
+    <% end %>
+  </div>
+
+  <% if @active_series %>
+    <section class="panel active-series" aria-labelledby="active-series-title">
+      <p class="status-label"><%= t("dashboard.active_series") %></p>
+      <h2 id="active-series-title"><%= readings_count_label(@active_series.readings.size) %></h2>
+      <p><%= t("dashboard.started", time: l(@active_series.started_at, format: :short)) %></p>
+      <div class="button-row">
+        <%= link_to t("dashboard.continue_series"), measurement_series_path(@active_series), class: "button button--primary" %>
+        <%= link_to t("readings.add"), new_reading_path(measurement_series_id: @active_series.id), class: "button button--secondary" %>
+      </div>
+    </section>
+  <% end %>
+
+  <% if @today_readings.any? %>
+    <section aria-labelledby="today-readings-title">
+      <h2 id="today-readings-title"><%= t("dashboard.today_readings") %></h2>
+      <div class="reading-list">
+        <%= render @today_readings %>
+      </div>
+    </section>
+  <% else %>
+    <div class="empty-state">
+      <div class="empty-state__icon" aria-hidden="true">♥</div>
+      <h2><%= t("dashboard.empty_heading") %></h2>
+      <p><%= t("dashboard.empty_hint") %></p>
+    </div>
+  <% end %>
+
+  <aside class="medical-note"><%= t("common.medical_note") %></aside>
+</section>

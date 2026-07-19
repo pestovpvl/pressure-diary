@@ -1,0 +1,24 @@
+<% content_for :title, t("tags.title") %>
+<section class="settings" aria-labelledby="tags-title">
+  <p class="eyebrow"><%= t("tags.eyebrow") %></p>
+  <h1 id="tags-title"><%= t("tags.heading") %></h1>
+  <section class="panel">
+    <h2><%= t("tags.new_heading") %></h2>
+    <%= render "shared/errors", object: @tag %>
+    <%= form_with model: @tag, class: "inline-form" do |form| %>
+      <div class="field"><%= form.label :name, t("tags.name") %><%= form.text_field :name, required: true, maxlength: 50 %></div>
+      <%= form.submit t("tags.add"), class: "button button--primary" %>
+    <% end %>
+  </section>
+  <section class="panel">
+    <h2><%= t("tags.mine") %></h2>
+    <% if @custom_tags.any? %>
+      <ul class="editable-list">
+        <% @custom_tags.each do |tag| %>
+          <li><span><%= tag.name %></span><span><%= link_to t("common.edit"), edit_tag_path(tag) %> <%= button_to t("common.delete"), tag_path(tag), method: :delete, form: { data: { turbo_confirm: t("tags.delete_confirm") } }, class: "link-button link-button--danger" %></span></li>
+        <% end %>
+      </ul>
+    <% else %><p class="lede"><%= t("tags.empty") %></p><% end %>
+  </section>
+  <section class="panel"><h2><%= t("tags.system") %></h2><ul class="tag-list"><% @system_tags.each do |tag| %><li><%= tag_display_name(tag) %></li><% end %></ul></section>
+</section>
