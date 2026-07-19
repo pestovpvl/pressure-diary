@@ -38,6 +38,9 @@ gem "bootsnap", require: false
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
 gem "image_processing", "~> 1.2"
 
+# S3-compatible private temporary storage in production.
+gem "aws-sdk-s3", "~> 1.0", require: false
+
 # Official OpenAI SDK for the stage 5 vision provider
 gem "openai", "~> 0.62.0"
 

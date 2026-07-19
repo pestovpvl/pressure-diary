@@ -91,6 +91,13 @@ RECOGNITION_MAX_ATTEMPTS=3
 
 Production secrets не должны храниться в репозитории.
 
+## Production deployment
+
+Production Compose, server preparation, backups, restore verification, updates,
+rollback, HTTPS checks, and secret rotation are documented in
+[`docs/production.md`](docs/production.md). Do not use the production runbook
+before the server read-only audit and explicit approval of server/DNS changes.
+
 ## Реализованные возможности и ограничения
 
 Ручной дневник и pipeline исходное фото → нормализованный JPEG → vision provider → явное подтверждение работают. При отключённом распознавании загрузка обрывается до создания `RecognitionAttempt` и Active Storage blob. Исходное фото никогда не передаётся провайдеру: OpenAI получает только очищенный JPEG без metadata. Исходное фото и JPEG имеют случайные технические имена и удаляются во всех конечных ветках обработки. Полный ответ API, изображение и base64 не сохраняются. Ошибка распознавания не создаёт `Reading` и не подставляет предполагаемые значения. Поддерживаются JPEG, PNG и WebP до 10 МБ и 40 мегапикселей; HEIC/HEIF пока отклоняется, поскольку codec не подтверждён воспроизводимым end-to-end тестом внутри образа.

@@ -1,3 +1,10 @@
+<%
+  if ENV.fetch("RAILS_ENV", "development") == "production"
+    raise KeyError, "DATABASE_URL is required in production" if ENV["DATABASE_URL"].to_s.empty?
+    raise KeyError, "QUEUE_DATABASE_URL is required in production" if ENV["QUEUE_DATABASE_URL"].to_s.empty?
+  end
+%>
+
 default: &default
   adapter: postgresql
   encoding: unicode
@@ -29,10 +36,14 @@ test:
 
 production:
   primary:
-    <<: *default
+    adapter: postgresql
+    encoding: unicode
     url: <%= ENV["DATABASE_URL"] %>
+    max_connections: <%= ENV.fetch("RAILS_MAX_THREADS", 5) %>
   queue:
-    <<: *default
-    url: <%= ENV["QUEUE_DATABASE_URL"] || ENV["DATABASE_URL"] %>
+    adapter: postgresql
+    encoding: unicode
+    url: <%= ENV["QUEUE_DATABASE_URL"] %>
+    max_connections: <%= ENV.fetch("RAILS_MAX_THREADS", 5) %>
     migrations_paths: db/queue_migrate
     schema_dump: queue_schema.rb

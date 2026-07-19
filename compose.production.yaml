@@ -1,0 +1,143 @@
+name: pressure-diary-production
+
+x-app-image: &app-image
+  image: pressure-diary:${APP_IMAGE_TAG:?APP_IMAGE_TAG must be a confirmed Git commit SHA or release tag}
+
+x-app-core-environment: &app-core-environment
+  RAILS_ENV: production
+  APP_HOST: ${APP_HOST:?APP_HOST is required}
+  RAILS_LOG_LEVEL: ${RAILS_LOG_LEVEL:-info}
+  RAILS_MAX_THREADS: ${RAILS_MAX_THREADS:-5}
+  HOME: /tmp
+  DATABASE_URL: ${DATABASE_URL:?DATABASE_URL is required}
+  QUEUE_DATABASE_URL: ${QUEUE_DATABASE_URL:?QUEUE_DATABASE_URL is required}
+  RAILS_MASTER_KEY: ${RAILS_MASTER_KEY:?RAILS_MASTER_KEY is required}
+  MAILER_FROM: ${MAILER_FROM:-no-reply@appsuite.space}
+  ALLOW_INDEXING: ${ALLOW_INDEXING:-false}
+  TZ: ${TZ:-Europe/Moscow}
+
+x-app-runtime-environment: &app-runtime-environment
+  <<: *app-core-environment
+  ACTIVE_STORAGE_SERVICE: ${ACTIVE_STORAGE_SERVICE:-beget_s3}
+  S3_ENDPOINT: ${S3_ENDPOINT:-https://s3.ru1.storage.beget.cloud}
+  S3_REGION: ${S3_REGION:-ru1}
+  S3_BUCKET: ${S3_BUCKET:?S3_BUCKET is required}
+  S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:?S3_ACCESS_KEY_ID is required}
+  S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:?S3_SECRET_ACCESS_KEY is required}
+  SMTP_ADDRESS: ${SMTP_ADDRESS:-}
+  SMTP_PORT: ${SMTP_PORT:-465}
+  SMTP_USERNAME: ${SMTP_USERNAME:-}
+  SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+  SMTP_SSL: ${SMTP_SSL:-true}
+  SMTP_STARTTLS: ${SMTP_STARTTLS:-false}
+
+x-app-runtime: &app-runtime
+  <<: *app-image
+  restart: unless-stopped
+  init: true
+  read_only: true
+  tmpfs:
+    - /tmp:rw,noexec,nosuid,size=256m,uid=1000,gid=1000
+    - /rails/tmp:rw,noexec,nosuid,size=128m,uid=1000,gid=1000
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+  depends_on:
+    db:
+      condition: service_healthy
+  networks:
+    - backend
+    - egress
+
+services:
+  db:
+    image: postgres:17-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER is required}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+      POSTGRES_DB: ${POSTGRES_DB:?POSTGRES_DB is required}
+      POSTGRES_QUEUE_DB: ${POSTGRES_QUEUE_DB:?POSTGRES_QUEUE_DB is required}
+      TZ: ${TZ:-Europe/Moscow}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres/init-queue-database.sh:/docker-entrypoint-initdb.d/10-init-queue-database.sh:ro
+    networks:
+      - backend
+
+  migrate:
+    <<: *app-image
+    profiles: ["tools"]
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=128m,uid=1000,gid=1000
+      - /rails/tmp:rw,noexec,nosuid,size=64m,uid=1000,gid=1000
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    environment:
+      <<: *app-core-environment
+      ACTIVE_STORAGE_SERVICE: local
+      SMTP_ADDRESS: ""
+    command: ./bin/rails db:prepare
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - backend
+
+  web:
+    <<: *app-runtime
+    build:
+      context: .
+      target: production
+    environment:
+      <<: *app-runtime-environment
+      RECOGNITION_PROVIDER: ${RECOGNITION_PROVIDER:-disabled}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_VISION_MODEL: ${OPENAI_VISION_MODEL:-gpt-5.6-luna}
+      OPENAI_TIMEOUT_SECONDS: ${OPENAI_TIMEOUT_SECONDS:-20}
+      RECOGNITION_MAX_ATTEMPTS: ${RECOGNITION_MAX_ATTEMPTS:-3}
+    ports:
+      - "127.0.0.1:${APP_PORT:-3000}:3000"
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail --silent http://localhost:3000/up > /dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  worker:
+    <<: *app-runtime
+    command: ./bin/jobs start
+    environment:
+      <<: *app-runtime-environment
+      JOB_CONCURRENCY: ${JOB_CONCURRENCY:-1}
+      RECOGNITION_PROVIDER: ${RECOGNITION_PROVIDER:-disabled}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_VISION_MODEL: ${OPENAI_VISION_MODEL:-gpt-5.6-luna}
+      OPENAI_TIMEOUT_SECONDS: ${OPENAI_TIMEOUT_SECONDS:-20}
+      RECOGNITION_MAX_ATTEMPTS: ${RECOGNITION_MAX_ATTEMPTS:-3}
+    healthcheck:
+      test: ["CMD-SHELL", "kill -0 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  postgres_data:
+
+networks:
+  backend:
+    internal: true
+  egress:

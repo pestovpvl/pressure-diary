@@ -1,0 +1,40 @@
+#!/bin/bash
+set -Eeuo pipefail
+
+app_dir="${APP_DIR:-/opt/pressure-diary}"
+env_file="${PRODUCTION_ENV_FILE:-$app_dir/.env.production}"
+compose_file="$app_dir/compose.production.yaml"
+backup_dir="${BACKUP_DIR:-$app_dir/backups/postgresql}"
+retention_days="${BACKUP_RETENTION_DAYS:-14}"
+
+if [[ ! -f "$env_file" || ! -f "$compose_file" ]]; then
+  echo "Production env or compose file is missing" >&2
+  exit 1
+fi
+
+if [[ ! "$retention_days" =~ ^[0-9]+$ ]]; then
+  echo "BACKUP_RETENTION_DAYS must be an integer" >&2
+  exit 1
+fi
+
+umask 077
+mkdir -p "$backup_dir"
+timestamp="$(date -u +%Y%m%dT%H%M%SZ)"
+target="$backup_dir/pressure-diary-$timestamp.dump"
+temporary="$target.partial"
+trap 'rm -f "$temporary"' EXIT
+
+docker compose --env-file "$env_file" -f "$compose_file" exec -T db \
+  sh -c 'exec pg_dump --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" --format=custom --no-owner --no-acl' \
+  > "$temporary"
+
+test -s "$temporary"
+mv "$temporary" "$target"
+(
+  cd "$backup_dir"
+  sha256sum "$(basename "$target")" > "$(basename "$target").sha256"
+)
+find "$backup_dir" -type f \( -name 'pressure-diary-*.dump' -o -name 'pressure-diary-*.dump.sha256' \) \
+  -mtime "+$retention_days" -delete
+
+echo "$target"

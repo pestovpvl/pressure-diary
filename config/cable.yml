@@ -5,6 +5,6 @@ test:
   adapter: test
 
 production:
-  adapter: redis
-  url: <%= ENV.fetch("REDIS_URL") { "redis://localhost:6379/1" } %>
-  channel_prefix: pressure_diary_production
+  # The application currently has no broadcast channels. Async avoids adding
+  # Redis for the first single-process web deployment.
+  adapter: async

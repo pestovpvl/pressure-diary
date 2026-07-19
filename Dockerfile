@@ -66,7 +66,12 @@ ENV RAILS_ENV=production \
     BUNDLE_DEPLOYMENT=1 \
     BUNDLE_WITHOUT=development:test
 
-RUN SECRET_KEY_BASE_DUMMY=1 ./bin/rails assets:precompile
+RUN SECRET_KEY_BASE_DUMMY=1 \
+    APP_HOST=build.invalid \
+    ACTIVE_STORAGE_SERVICE=local \
+    DATABASE_URL=postgresql://build:build@127.0.0.1/build \
+    QUEUE_DATABASE_URL=postgresql://build:build@127.0.0.1/build_queue \
+    ./bin/rails assets:precompile
 
 FROM base AS production
 
