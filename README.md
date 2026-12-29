@@ -21,7 +21,7 @@ A mobile-first blood pressure diary built with Ruby on Rails. Enter readings by 
 
 ## Stack
 
-Ruby 4.0.6 · Rails 8.1.3 · PostgreSQL 17 · Hotwire · Solid Queue · libvips · Minitest · Docker Compose
+Ruby 4.0.10 · Rails 8.1.3 · PostgreSQL 17 · Hotwire · Solid Queue · libvips · Minitest · Docker Compose
 
 ## Getting started
 
